@@ -20,6 +20,16 @@ module TCPU_8 (
   output wire [7:0] out_data
 );
 
+  reg ir_run_s1, ir_run_sync;
+  reg ir_pl_s1,  ir_pl_sync;
+  reg ir_rst_s1, ir_rst_sync;
+
+  always @(posedge clk) begin : input_synchronizers
+    ir_run_s1   <= run;       ir_run_sync <= ir_run_s1;
+    ir_pl_s1    <= prog_load; ir_pl_sync  <= ir_pl_s1;
+    ir_rst_s1   <= rst_n;     ir_rst_sync <= ir_rst_s1;
+  end
+
   // Opcode used by the top level (spec 6.2). Opcode 110 is XOR in this
   // design (the spec's OUT duplicated STORE), so only STORE writes out_r.
   localparam [2:0] OP_STORE = 3'b011;
@@ -59,14 +69,14 @@ module TCPU_8 (
   assign is_zero = (acc == 8'h00);
 
   // Reset has priority over a load pulse, so block the memory write
-  assign is_mem_write_en = is_load_pulse & rst_n;
+  assign is_mem_write_en = is_load_pulse & ir_rst_sync;
 
   // Program loader
   program_loader U_program_loader (
     .clk          (clk),
-    .rst_n        (rst_n),
-    .i_prog_load  (prog_load),
-    .i_run        (run),
+    .rst_n        (ir_rst_sync),
+    .i_prog_load  (ir_pl_sync),
+    .i_run        (ir_run_sync),
     .o_load_addr  (is_load_addr),
     .o_load_pulse (is_load_pulse)
   );
@@ -101,8 +111,8 @@ module TCPU_8 (
   // Execution unit (execute enable and halted flag)
   execution_unit U_execution_unit (
     .clk      (clk),
-    .rst_n    (rst_n),
-    .i_run    (run),
+    .rst_n    (ir_rst_sync),
+    .i_run    (ir_run_sync),
     .i_halt   (is_halt),
     .o_exec   (is_exec),
     .o_halted (halted)
@@ -111,7 +121,7 @@ module TCPU_8 (
   // Program counter
   program_counter U_program_counter (
     .clk      (clk),
-    .rst_n    (rst_n),
+    .rst_n    (ir_rst_sync),
     .i_exec   (is_exec),
     .i_op     (is_op),
     .i_target (is_target),
@@ -130,7 +140,7 @@ module TCPU_8 (
   // ACC, IR and OUT registers: synchronous active-low reset (priority),
   // one instruction committed per edge when is_exec = 1
   always @(posedge clk) begin : datapath_registers
-    if (!rst_n) begin : reset_state
+    if (!ir_rst_sync) begin : reset_state
       acc   <= 8'h00;
       ir    <= 8'h00;
       out_r <= 8'h00;
