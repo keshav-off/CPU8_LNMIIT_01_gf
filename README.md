@@ -106,13 +106,6 @@ Open the waveform with `gtkwave tb.fst`. See [test/README.md](test/README.md) an
 * `info.yaml` - project settings: top module, source files, pin names, clock
 * `.github/workflows/` - Tiny Tapeout workflows: `gds`, `test`, `docs`, `fpga`
 
-## Tiny Tapeout status
-
-| Item | Status |
-| --- | --- |
-| Final commit | [88de859](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/commit/88de85946742c4d40ee2f3bc879d0033bf4aeb1c) |
-| `gds` workflow run | [gds](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757024) |
-
 ## Team
 
 Amishi and Keshav, LNMIIT.
