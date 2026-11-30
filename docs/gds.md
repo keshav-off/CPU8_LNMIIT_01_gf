@@ -32,9 +32,9 @@ The clock is chosen by us as the designer. The inputs `run`, `prog_load` and `rs
 | Lint errors / warnings | 0 / 0 |
 | Inferred latches | 0 |
 | Flip-flops | 97 |
-| Standard cells (without fill, tap and end cap) | 892 |
-| Standard-cell area | 18 244 um2 |
-| Core utilization | 35.1 % |
+| Standard cells | 892 (466 logic cells, 348 tap cells, 78 end-cap cells) |
+| Standard-cell area | 18 244 um2 (16 374 um2 logic, 1 870 um2 tap and end-cap) |
+| Core utilization | 35.1 % (31.5 % for the logic cells alone) |
 | Timing repair buffers / clock buffers | 51 / 32 |
 | Setup slack (worst corner) | +0.47 ns, 0 violations |
 | Hold slack (worst corner) | +0.19 ns, 0 violations |
@@ -52,7 +52,7 @@ Flip-flop count: 97 = 88 (state registers) + 6 (two flops each on `run`, `prog_l
 
 ![Final layout of tt_um_CPU8_LNMIIT at 33 ns](gds_layout.jpg)
 
-Standard cells fill about 35 % of the core area; the rest is filler and tap cells. The logic sits mostly on the right-hand side of the tile.
+Standard cells, including tap and end-cap cells, fill about 35 % of the core area; the rest is filler. The logic sits mostly on the right-hand side of the tile.
 
 ## Warnings reported by the flow
 
