@@ -2,7 +2,7 @@
 
 The cocotb testbench drives the TCPU-8 Tiny Tapeout wrapper for RTL and gate-level simulation. For general cocotb guidance, see the [Tiny Tapeout testing guide](https://tinytapeout.com/hdl/testing/).
 
-For the design description, see [docs/info.md](../docs/info.md). The test plan is in `TCPU8_Test_Plan.xlsx`.
+For the design description see [docs/design.md](../docs/design.md), and for what each test checks see [docs/verification.md](../docs/verification.md). The test plan is in `TCPU8_Test_Plan.xlsx`.
 
 ## Prerequisites
 
@@ -18,20 +18,26 @@ pip install -r requirements.txt
 
 ```
 test/
-  Makefile          cocotb + Icarus flow (RTL and gate level)
-  tb.v              Verilog top used by cocotb, dumps the waveform
-  testcases/        one folder per feature, one .py file per test
-  waveforms/        saved .fst files, one folder per feature
+  Makefile                  cocotb + Icarus flow (RTL and gate level)
+  tb.v                      Verilog top used by cocotb, dumps the waveform
+  testcases/
+    tcpu8_test.py           RTL tests: 16 features, 86 sub-features
+    test_cpu8_gl.py         pin-only tests for the gate-level simulation
+  waveforms/
+    rtl_waveforms/          one picture per RTL sub-feature test
+    gls_waveforms/          one picture per gate-level test
+  TCPU8_Test_Plan.xlsx      test plan
+  requirements.txt          Python packages
 ```
 
 ## Pin mapping
 
-| Wrapper pin    | Meaning                            |
-|----------------|------------------------------------|
-| `ui_in[7:0]`   | `prog_data`, instruction byte      |
-| `uio_in[0]`    | `run`                              |
-| `uio_in[1]`    | `prog_load`, rising-edge strobe    |
-| `uo_out[7:0]`  | `out_data`, output register        |
+| Wrapper pin | Meaning |
+| --- | --- |
+| `ui_in[7:0]` | `prog_data`, instruction byte |
+| `uio_in[0]` | `run` |
+| `uio_in[1]` | `prog_load`, rising-edge strobe |
+| `uo_out[7:0]` | `out_data`, output register |
 
 ## RTL simulation
 
@@ -43,10 +49,13 @@ make
 python -m cocotb_tools.check_results results.xml
 ```
 
-The Makefile selects the tests listed in `COCOTB_TEST_MODULES`, separated by commas and without spaces or `.py`. They are imported from `testcases/`, for example `testcases.reset_feature.test_reset_values`. To run one test only:
+The Makefile selects the test module with `COCOTB_TEST_MODULES` (`testcases.tcpu8_test` for RTL). Each feature is one cocotb test and each sub-feature is a function inside it. The log shows every sub-feature by name, and a failing one is reported with its name and the values it expected.
+
+To run the pin-only test in RTL:
 
 ```
-make COCOTB_TEST_MODULES=testcases.reset_feature.test_reset_values
+make clean
+make COCOTB_TEST_MODULES=testcases.test_cpu8_gl
 ```
 
 ## Gate-level simulation
@@ -60,11 +69,11 @@ make GATES=yes PDK_ROOT=/path/to/pdk
 python -m cocotb_tools.check_results results.xml
 ```
 
-In the GDS workflow the netlist is copied in automatically. Gate-level netlists do not keep the RTL hierarchy, so gate-level tests must check the top-level pins only (`uo_out`), and must not read `pc`, `acc`, `ir` or `halted`. Allow time for standard-cell delays before sampling outputs.
+In the `gds` workflow the netlist is copied in automatically and the module `testcases.test_cpu8_gl` is run. A gate-level netlist does not keep the RTL hierarchy, so this test checks the top-level pins only (`uo_out`) and never reads `pc`, `acc`, `ir` or `halted`.
 
 ## View the waveform
 
-The simulator writes `tb.fst` by default. Open it with GTKWave:
+The simulator writes `tb.fst`. Open it with GTKWave:
 
 ```
 gtkwave tb.fst
@@ -76,9 +85,12 @@ Or use Surfer:
 surfer tb.fst
 ```
 
-## Notes
+## Timing notes for writing tests
 
-- `out_data` changes only when a STORE executes, so sample `uo_out` after the STORE edge.
-- Hold `run`, `prog_load` and `rst_n` for several clocks. A word is written on the first edge where `prog_load` is high while `run = 0`.
+- `run`, `prog_load` and `rst_n` go through two-flop synchronizers, so they act two clock edges late. The first instruction commits on the 3rd edge after `run` goes high, and two more instructions still run after `run` goes low.
+- Change inputs right after a falling clock edge and read results on the next falling edge. Then the values have settled and no extra clock waits are needed.
+- Hold `rst_n` low for at least 3 clocks. Load a word by holding `prog_load` high for at least 3 clocks and low for at least 3 clocks, with `prog_data` stable the whole time.
+- The helper `run_edges(n)` raises `run` for n clocks and waits for the delay to drain, so exactly n instructions commit.
+- `out_data` changes only when a STORE executes.
 - On old Icarus versions (10.x), single-bit writes like `dut.uio_in[1].value = 1` fail. Write the whole vector: `dut.uio_in.value = 0b10`.
 - Opcode 110 is XOR in this design. In the specification it was OUT.
