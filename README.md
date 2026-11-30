@@ -110,9 +110,8 @@ Open the waveform with `gtkwave tb.fst`. See [test/README.md](test/README.md) an
 
 | Item | Status |
 | --- | --- |
-| Final commit | COMMIT_HASH_TO_BE_ADDED |
-| `gds` workflow run | ACTION_LINK_TO_BE_ADDED |
-| Submission confirmation | TO_BE_ADDED_AFTER_SUBMISSION |
+| Final commit | [88de859](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/commit/88de85946742c4d40ee2f3bc879d0033bf4aeb1c) |
+| `gds` workflow run | [gds](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757024) |
 
 ## Team
 
