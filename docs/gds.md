@@ -76,10 +76,8 @@ The flow finishes with 0 errors. These are the warnings in the 33 ns run log:
 
 | Item | Status |
 | --- | --- |
-| Final commit | COMMIT_HASH_TO_BE_ADDED |
-| `gds` workflow run (hardening, precheck, gate-level test) | ACTION_LINK_TO_BE_ADDED |
-| `test` workflow run | ACTION_LINK_TO_BE_ADDED |
-| `docs` workflow run | ACTION_LINK_TO_BE_ADDED |
-| Tiny Tapeout submission confirmation | TO_BE_ADDED_AFTER_SUBMISSION |
+| `gds` workflow run (hardening, precheck, gate-level test) | [gds](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757024) |
+| `test` workflow run | [test](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757138) |
+| `docs` workflow run | [docs](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757077) |
 
 The numbers on this page come from the local runs. After the final commit, the `gds` run in GitHub Actions should show the same result, because `src/config.json` now uses the same 33 ns period.
