@@ -70,7 +70,25 @@ The synchronized `rst_n` also goes to the program counter, the ACC, IR and OUT r
 | `src/execution_unit.v` | `execution_unit` | `exec = run and not halted`. Holds the halted flag, which is set by HALT and cleared only by reset. |
 | `src/program_counter.v` | `program_counter` | 3-bit PC. Next value is PC + 1, the target for JMP, the target for JZ when ACC is 0, or PC itself for HALT. Updates only when `exec` is high. |
 
-![Program counter block diagram](pc_block_diagram.png)
+## Block Diagrams:
+- Program Counter:
+  <img width="986" height="536" alt="program_counter_block_diagram" src="https://github.com/user-attachments/assets/a61f8c4a-3e65-4463-9393-d0d11dd70da7" />
+
+- Program Memory:
+<img width="965" height="804" alt="program_memory_block_diagram" src="https://github.com/user-attachments/assets/b2a7ede7-69ba-4638-9618-3a066ddc9208" />
+
+- Program Loader:
+<img width="995" height="373" alt="program_loader_block_diagram" src="https://github.com/user-attachments/assets/5b6fbc61-58c8-46e2-988d-7998253f2521" />
+
+- Execution Block:
+<img width="995" height="675" alt="execution_block_diagram" src="https://github.com/user-attachments/assets/ebeaad6d-317f-45ec-9b64-f023f41620e9" />
+
+- ALU:
+<img width="817" height="1054" alt="alu_block_diagram" src="https://github.com/user-attachments/assets/5904afae-09e1-4483-b357-704777e7e0b3" />
+
+- Decoding Block:
+  <img width="931" height="706" alt="decoding_block_diagram" src="https://github.com/user-attachments/assets/ac2c5c02-ec51-4a03-9dd1-e0e6f7546a36" />
+
 
 ## Instruction set
 
