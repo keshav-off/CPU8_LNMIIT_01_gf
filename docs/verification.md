@@ -90,9 +90,7 @@ In CI the `gds` workflow copies the netlist in and runs the gate-level test. To 
 | --- | --- |
 | RTL simulation, 16 features, 86 sub-features | all pass |
 | Gate-level pin-only test, 1 test function, 9 sub-features | pass |
-| `test` workflow in GitHub Actions | [test](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757138) |
-| `gds` workflow (hardening, precheck, gate-level test) | [gds](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/actions/runs/46436757024) |
-| Commit | [88de859](https://github.com/keshav-off/CPU8_LNMIIT_01_gf/commit/88de85946742c4d40ee2f3bc879d0033bf4aeb1c) |
+
 
 ## Waveforms
 
