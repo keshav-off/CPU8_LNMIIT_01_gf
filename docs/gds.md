@@ -20,7 +20,7 @@ The design has no pipeline: fetch, decode, execute and write-back all happen in 
 | 30 ns | 33.3 MHz | -0.98 ns | +14.72 / +21.28 ns | 3 | +0.19 ns |
 | **33 ns** | **30.3 MHz** | **+0.47 ns** | **+16.86 / +23.71 ns** | **0** | **+0.19 ns** |
 
-At 27 ns and 30 ns only the slow corner fails; typical and fast meet timing with a lot of margin. 33 ns is the shortest period we tried where every corner meets setup, so it is the period we use: `CLOCK_PERIOD` is 33 in `src/config.json` and `clock_hz` is 30303030 in `info.yaml`. Hold slack is positive at every period and does not depend on the clock period. The design can be run with any slower clock (for example from a microcontroller or a switch-driven clock) without any timing concern.
+At 27 ns and 30 ns only the slow corner fails; typical and fast meet timing with a lot of margin. 33 ns is the shortest period we tried where every corner meets setup, so it is the period we use: `CLOCK_PERIOD` is 33 in `src/config.json` and `clock_hz` is 30MHz in `info.yaml`. Hold slack is positive at every period and does not depend on the clock period. The design can be run with any slower clock (for example from a microcontroller or a switch-driven clock) without any timing concern.
 
 The clock is chosen by us as the designer. The inputs `run`, `prog_load` and `rst_n` go through two-flop synchronizers (see [design.md](design.md)), so they can change at any time relative to the clock.
 
