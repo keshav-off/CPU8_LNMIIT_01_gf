@@ -58,7 +58,7 @@ The clock period was chosen from three hardening runs:
 | --- | --- | --- | --- |
 | 27 ns | 37.0 MHz | -1.68 ns | setup violations in the slow corner |
 | 30 ns | 33.3 MHz | -0.98 ns | setup violations in the slow corner |
-| **33 ns** | **30.3 MHz** | **+0.47 ns** | **all corners meet setup and hold** |
+| **33 ns** | **30 MHz** | **+0.47 ns** | **all corners meet setup and hold** |
 
 `CLOCK_PERIOD` in `src/config.json` is 33 and `clock_hz` in `info.yaml` is 30MHz. The details are in [docs/gds.md](docs/gds.md).
 
