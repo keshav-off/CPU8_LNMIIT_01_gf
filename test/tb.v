@@ -45,5 +45,15 @@ module tb ();
       .clk    (clk),      // clock
       .rst_n  (rst_n)     // not reset
   );
-
+   
+`ifdef GL_TEST
+  reg [1023:0] sdf_file;
+  initial begin
+    if ($value$plusargs("SDF=%s", sdf_file)) begin
+      $display("SDF annotate: %0s", sdf_file);
+      $sdf_annotate(sdf_file, user_project, , "sdf_annotate.log", "MAXIMUM");
+    end
+  end
+`endif
+   
 endmodule
