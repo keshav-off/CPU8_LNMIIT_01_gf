@@ -24,6 +24,7 @@ test/
     tcpu8_test.py           RTL tests: 16 features, 86 sub-features
     test_cpu8_gl.py         pin-only tests for the gate-level simulation
     test_cpu8_timing.py     timing stress sweeps (post-PnR netlist with SDF delays, local only)
+  timing_results            stress testing results 
   waveforms/
     rtl_waveforms/          one picture per RTL sub-feature test
     gls_waveforms/          one picture per gate-level test
