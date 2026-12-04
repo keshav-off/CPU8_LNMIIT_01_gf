@@ -1,0 +1,255 @@
+rm -f results.xml
+mkdir -p sim_build/gl_sdf
+/usr/bin/iverilog -o sim_build/gl_sdf/sim.vvp -s tb -g2012 -DGL_TEST -DUSE_POWER_PINS -DSIM -gspecify -I/home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/../src -f sim_build/gl_sdf/cmds.f  /home/keshav/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /home/keshav/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/gate_level_netlist.v /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v
+warning: Found both default and explicit timescale based delays. Use
+       : -Wtimescale to find the design element(s) with no explicit
+       : timescale.
+rm -f results.xml
+COCOTB_TEST_MODULES=testcases.test_cpu8_timing COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl_sdf/sim.vvp -fst  +SDF=/home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/runs/wokwi/final/sdf/max_ss_125C_3v00/tt_um_CPU8_LNMIIT__max_ss_125C_3v00.sdf 
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796373114
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running testcases.test_cpu8_timing.sweep_run (1/4)
+WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: $sdf_annotate currently only uses the first two argument.
+FST info: dumpfile waveforms/test_cpu8_gl_sdf.fst opened for output.
+SDF annotate: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/runs/wokwi/final/sdf/max_ss_125C_3v00/tt_um_CPU8_LNMIIT__max_ss_125C_3v00.sdf
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._292_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._292_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._293_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._293_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._294_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._294_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._295_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._295_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._296_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._296_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._297_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._297_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._298_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._298_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._299_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._299_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._303_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._303_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._304_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._304_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._305_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._305_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._306_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._306_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._307_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._307_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._308_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._308_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._309_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._309_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._310_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._310_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._312_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._312_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._313_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._313_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._314_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._314_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._315_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._315_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._316_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._316_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._317_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._317_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._318_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._318_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._319_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._319_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._321_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._321_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._322_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._322_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._323_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._323_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._324_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._324_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._325_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._325_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._326_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._326_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._327_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._327_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._328_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._328_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._330_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._330_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._331_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._331_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._332_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._332_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._333_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._333_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._334_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._334_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._335_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._335_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._336_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._336_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._337_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._337_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._339_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._339_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._340_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._340_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._341_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._341_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._342_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._342_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._343_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._343_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._344_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._344_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._345_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._345_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._346_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._346_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._348_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._348_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._349_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._349_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._350_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._350_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._351_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._351_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._352_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._352_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._353_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._353_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._354_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._354_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._355_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._355_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._357_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._357_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._358_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._358_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._359_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._359_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._360_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._360_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._361_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._361_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._362_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._362_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._363_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._363_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._364_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._364_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._367_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._367_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._379_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._379_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._389_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._389_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._397_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._397_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._407_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._407_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._409_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._409_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._409_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._409_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> ZN in tb.user_project._427_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> ZN in tb.user_project._427_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> ZN in tb.user_project._427_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> ZN in tb.user_project._427_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._429_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._429_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._429_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._429_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._432_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._432_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._432_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._432_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._444_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._444_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._444_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._444_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._448_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._448_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._448_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._448_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._456_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._456_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._463_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._463_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._463_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._463_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._467_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._467_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._467_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._467_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._478_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath S -> Z in tb.user_project._478_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._481_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._481_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._481_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._481_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._482_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._482_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._482_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._482_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._483_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._483_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._483_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._483_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._484_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._484_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._484_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._484_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb 42025.50ns INFO     cocotb.tb                          === sweep_run: offset window (ns) -> outcome ===
+ 42025.50ns INFO     cocotb.tb                             -4.00 ..  -1.20   OK start+0 stop+0/1
+ 42025.50ns INFO     cocotb.tb                             -1.10 ..  +4.00   OK start+1 stop+1
+ 42025.50ns INFO     cocotb.regression                  testcases.test_cpu8_timing.sweep_run passed
+ 42025.50ns INFO     cocotb.regression                  running testcases.test_cpu8_timing.sweep_prog_load (2/4)
+243969.00ns INFO     cocotb.tb                          === sweep_prog_load_rise: offset window (ns) -> outcome ===
+243969.00ns INFO     cocotb.tb                             -4.00 ..  +4.00   OK one write
+445764.00ns INFO     cocotb.tb                          === sweep_prog_load_fall: offset window (ns) -> outcome ===
+445764.00ns INFO     cocotb.tb                             -4.00 ..  +4.00   OK one write
+445764.00ns INFO     cocotb.regression                  testcases.test_cpu8_timing.sweep_prog_load passed
+445764.00ns INFO     cocotb.regression                  running testcases.test_cpu8_timing.sweep_prog_data (3/4)
+746707.50ns INFO     cocotb.tb                          === sweep_prog_data: offset window (ns) -> outcome ===
+746707.50ns INFO     cocotb.tb                             -8.00 ..  -3.90   new word
+746707.50ns INFO     cocotb.tb                             -3.80 ..  -3.80   MIX 0x0E
+746707.50ns INFO     cocotb.tb                             -3.70 ..  -3.40   MIX 0x1F
+746707.50ns INFO     cocotb.tb                             -3.30 ..  -3.30   MIX 0x17
+746707.50ns INFO     cocotb.tb                             -3.20 ..  +4.00   old word
+746707.50ns INFO     cocotb.regression                  testcases.test_cpu8_timing.sweep_prog_data passed
+746707.50ns INFO     cocotb.regression                  running testcases.test_cpu8_timing.sweep_rst_release (4/4)
+951324.00ns INFO     cocotb.tb                          === sweep_rst_release: offset window (ns) -> outcome ===
+951324.00ns INFO     cocotb.tb                             -4.00 ..  +4.00   OK clean start
+951324.00ns INFO     cocotb.regression                  testcases.test_cpu8_timing.sweep_rst_release passed
+951324.00ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** testcases.test_cpu8_timing.sweep_run           PASS       42025.50           0.27     156089.70  **
+                                                        ** testcases.test_cpu8_timing.sweep_prog_load     PASS      403738.50           1.04     386770.43  **
+                                                        ** testcases.test_cpu8_timing.sweep_prog_data     PASS      300943.50           0.78     383649.52  **
+                                                        ** testcases.test_cpu8_timing.sweep_rst_release   PASS      204616.50           0.67     303473.13  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                             951324.00           2.78     342788.09  **
+                                                        ******************************************************************************************************
+.v:54: Unable to match ModPath A1 -> Z in tb.user_project._492_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._492_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._492_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._492_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._496_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._496_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._496_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._496_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._504_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A1 -> Z in tb.user_project._504_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._504_
+SDF WARNING: /home/keshav/Desktop/proj/CPU8_LNMIIT_01_gf/test/tb.v:54: Unable to match ModPath A2 -> Z in tb.user_project._504_
