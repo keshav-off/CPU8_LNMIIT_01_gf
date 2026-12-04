@@ -99,6 +99,8 @@ Open the waveform with `gtkwave tb.fst`. See [test/README.md](test/README.md) an
 * `test/` - cocotb testbench
   * `testcases/tcpu8_test.py` - RTL tests (16 features)
   * `testcases/test_cpu8_gl.py` - pin-only tests for the gate-level run
+  * `testcases/test_cpu8_timing.py` - timing stress sweeps (post-PnR netlist with SDF delays)
+  * `timing_results` - stress testing results
   * `waveforms/` - waveform pictures, `rtl_waveforms/` and `gls_waveforms/`
   * `tb.v`, `Makefile` - simulation top and flow (RTL and gate level)
   * `TCPU8_Test_Plan.xlsx` - test plan
