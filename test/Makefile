@@ -21,14 +21,23 @@ COCOTB_TEST_MODULES = testcases.tcpu8_test
 else
 
 # Gate level simulation:
-SIM_BUILD				= sim_build/gl
 COMPILE_ARGS    += -DGL_TEST
-COMPILE_ARGS    += -DFUNCTIONAL
 COMPILE_ARGS    += -DUSE_POWER_PINS
 COMPILE_ARGS    += -DSIM
-COMPILE_ARGS    += -DUNIT_DELAY=\#1
 VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v
 VERILOG_SOURCES += $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v
+
+ifeq ($(SDF),)
+# normal gate-level run (CI): no real delays
+SIM_BUILD       = sim_build/gl
+COMPILE_ARGS    += -DFUNCTIONAL
+COMPILE_ARGS    += -DUNIT_DELAY=\#1
+else
+# timing run: real delays from SDF (local only)
+SIM_BUILD       = sim_build/gl_sdf
+COMPILE_ARGS    += -gspecify
+COCOTB_PLUSARGS += +SDF=$(SDF)
+endif
 
 # this gets copied in by the GDS action workflow
 VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
